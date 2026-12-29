@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise For You ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fff0f5;
+      --bg-2: #ffe4ec;
+      --primary: #ff4d79;
+      --primary-hover: #ff2e63;
+      --secondary: #ff8fa3;
+      --text-dark: #4a2535;
+      --text-muted: #8a5a6e;
+      --card-bg: rgba(255, 255, 255, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, #ffd6e0 100%);
+      color: var(--text-dark);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 14px;
+    }
+
+    /* Floating Background Hearts */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+      10% { opacity: 0.35; }
+      90% { opacity: 0.35; }
+      100% { transform: translateY(-110dvh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Main Card Container */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 26px 20px;
+      box-shadow: 0 20px 50px rgba(255, 77, 121, 0.15);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .screen {
+      display: none;
+      animation: fadePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .emoji-hero {
+      font-size: 60px;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1, h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    h1 { font-size: 1.85rem; }
+    h2 { font-size: 1.5rem; }
+
+    p {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      min-height: 60px;
+    }
+
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      padding: 13px 26px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--primary), #ff758f);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 77, 121, 0.35);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(255, 77, 121, 0.45);
+    }
+
+    .btn-yes:active {
+      transform: scale(0.96);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid #ffc2d1;
+      box-shadow: 0 6px 16px rgba(255, 77, 121, 0.12);
+    }
+
+    .btn-secondary:hover {
+      background: #fff5f8;
+      transform: translateY(-2px);
+    }
+
+    .btn-no {
+      background: white;
+      color: var(--text-muted);
+      border: 2px solid #ffd6e0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      z-index: 50;
+    }
+
+    /* Surprise Boxes (Screen 2) */
+    .surprises-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .surprise-box {
+      background: white;
+      border: 2px solid #ffe0e9;
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .surprise-box:hover {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(255, 77, 121, 0.1);
+    }
+
+    .surprise-box.opened {
+      background: #fff8fa;
+      border-color: var(--primary);
+      cursor: default;
+      transform: none;
+    }
+
+    .box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .box-badge {
+      font-size: 0.78rem;
+      background: #ffe4ec;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .surprise-box.opened .box-badge {
+      background: var(--primary);
+      color: white;
+    }
+
+    .box-content {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #ffd6e0;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      animation: fadePop 0.3s ease;
+    }
+
+    .surprise-box.opened .box-content {
+      display: block;
+    }
+
+    /* Finale (Screen 3) */
+    .note-box {
+      background: #fff7f9;
+      border: 2px dashed #ffb3c6;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .reason-display {
+      min-height: 54px;
+      margin: 14px 0 16px;
+      padding: 12px 16px;
+      background: white;
+      border: 2px solid #ffe0e9;
+      border-radius: 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.03rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reason-display.pop {
+      animation: fadePop 0.3s ease;
+    }
+
+    .floating-tap-emoji {
+      position: fixed;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 90;
+      animation: burstUp 1s ease-out forwards;
+    }
+
+    @keyframes burstUp {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(-50%, -180px) scale(1.6) rotate(15deg); opacity: 0; }
+    }
+
+    /* Brick Blast Game (Screen 4) */
+    .game-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border: 2px solid #ffe0e9;
+      border-radius: 14px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .icon-btn {
+      background: white;
+      border: 2px solid #ffe0e9;
+      border-radius: 12px;
+      padding: 5px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .game-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #ffb3c6;
+      background: #231829;
+      box-shadow: 0 10px 25px rgba(74, 37, 53, 0.2);
+      margin-bottom: 10px;
+    }
+
+    #brick-game {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .speed-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      display: none;
+    }
+
+    .speed-btn.visible {
+      display: block;
+    }
+
+    .speed-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(35, 24, 41, 0.88);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      z-index: 5;
+      color: white;
+    }
+
+    .game-overlay.hidden {
+      display: none;
+    }
+
+    .game-overlay h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .game-overlay p {
+      color: #f3d5e0;
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .small-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 8px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-hearts" id="bg-hearts"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="card">
+    <!-- SCREEN 1: THE PLAYFUL QUESTION -->
+    <section id="screen-1" class="screen active">
+      <div class="emoji-hero" id="s1-emoji">🥺</div>
+      <h1 id="s1-title">Hey beautiful!</h1>
+      <p id="s1-subtitle">Quick scientific question before you unlock your surprise: Do you like me? 👉👈</p>
+      
+      <div class="btn-group">
+        <button class="btn btn-yes" id="btn-yes">Yes, obviously! 💖</button>
+        <button class="btn btn-no" id="btn-no">No 🙄</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: MYSTERY BOXES -->
+    <section id="screen-2" class="screen">
+      <div class="emoji-hero">🥰</div>
+      <h2>Knew it!!</h2>
+      <p>Okay, you unlocked your mini-surprises. Tap all 3 to open them:</p>
+
+      <div class="surprises-grid" id="surprises-grid"></div>
+
+      <button class="btn btn-yes" id="btn-to-finale" style="display: none; width: 100%;">
+        Open Final Note 💌
+      </button>
+    </section>
+
+    <!-- SCREEN 3: FINALE & FUN FACTS -->
+    <section id="screen-3" class="screen">
+      <div class="emoji-hero">💐</div>
+      <h2 id="s3-title">For You!</h2>
+      
+      <div class="note-box" id="s3-note"></div>
+
+      <button class="btn btn-yes" id="btn-reason" style="width: 100%;">
+        Tap for a Fun Fact ✨
+      </button>
+
+      <div class="reason-display" id="reason-display">
+        Tap the button above 👆
+      </div>
+
+      <button class="btn btn-secondary" id="btn-to-game" style="width: 100%;">
+        Bored? Play Brick Blast 🧱🎮
+      </button>
+
+      <button class="small-link" onclick="location.reload()">Replay from the start ↺</button>
+    </section>
+
+    <!-- SCREEN 4: BRICK BLAST MINI-GAME -->
+    <section id="screen-4" class="screen">
+      <div class="game-topbar">
+        <h2 style="margin: 0;">Brick Blast ✨</h2>
+        <button class="icon-btn" id="btn-mute">🔊 Sound On</button>
+      </div>
+
+      <div class="game-hud">
+        <span id="hud-level">Level: 1</span>
+        <span id="hud-balls">Balls: 1 ⚪</span>
+        <span id="hud-best">Best: 1</span>
+      </div>
+
+      <div class="game-wrapper">
+        <canvas id="brick-game" width="360" height="430"></canvas>
+        <button class="speed-btn" id="btn-speed">2x Speed ⏩</button>
+
+        <div class="game-overlay hidden" id="game-overlay">
+          <div style="font-size: 44px; margin-bottom: 8px;" id="overlay-emoji">💥</div>
+          <h3 id="overlay-title">Game Over!</h3>
+          <p id="overlay-msg"></p>
+          <button class="btn btn-yes" id="btn-restart-game">Play Again 🔄</button>
+        </div>
+      </div>
+
+      <p style="font-size: 0.85rem; margin-bottom: 6px;">Drag up to aim & release to shoot. Grab <b>+1</b> orbs for more balls!</p>
+      <button class="small-link" id="btn-back-s3">← Back to Fun Facts</button>
+    </section>
+  </main>
+
+  <script>
+    // ==========================================
+    // ✨ CUSTOMIZE EVERYTHING RIGHT HERE ✨
+    // ==========================================
+    const CONFIG = {
+      herName: "Aaru",
+      yourName: "Mithu",
+      
+      // Screen 1 Question
+      question: "Quick scientific question before you unlock your surprise: Am I your favorite person? 👉👈",
+      yesButtonText: "Yes, obviously! 💖",
+      
+      // Playful messages when she tries to click "No"
+      noTaunts: [
+        "Nice try! 😂",
+        "Wrong button!",
+        "Nope, try again!",
+        "Too slow 😜",
+        "My button is shy!",
+        "Just click Yes 🙄",
+        "Choice denied",
+        "Incorrect option",
+        "The correct option is waiting"
+      ],
+
+      // Screen 2: The 3 Mystery Surprises
+      surprises: [
+        {
+          title: "💌 A Little Reminder",
+          badge: "Tap to open",
+          text: "Break is sooooooo boring because I don't get to see you every day for 2 weeks, butttttt only like 4 days till i cya. Hurry back so my days aren't lame anymore 🥺"
+        },
+        {
+          title: "🍿 The Movieeeee on the 3rd",
+          badge: "Tap to open",
+          text: "I literally can't wait for the movieeeee on the 3rd!! Movieee + getting to hang out with you!!! is gonna feel like a fever dreammmm. cant waitttt❤️"
+        },
+        {
+          title: "✨ Secret Fact",
+          badge: "Tap to reveal",
+          text: "Every time I check my phone Theres only one person who i wish texted meeee, I wonder who that is...."
+        }
+      ],
+
+      // Screen 3: Final Note
+      finalNote: "Break is way tooo boring and since UUU keep hopping into my mind i thought making a website would help me practice and it would be a fun thing to send you",
+
+      // Screen 3: Fun Facts (kept the exact same!)
+      reasons: [
+        "Break is 10x more boring without you around",
+        "Your existence literally fixes my entire mood",
+        "You're easily the kindest person ever",
+        "Can't wait for the 3rd 🍿",
+        "You're my favorite person to do nothing with",
+        "Even your random texts make my whole day better",
+        "Counting down the days till I see you again ❤️"
+      ]
+    };
+    // ==========================================
+
+
+    // Apply Config Text
+    document.getElementById("s1-title").textContent = `Hey ${CONFIG.herName}!`;
+    document.getElementById("s1-subtitle").textContent = CONFIG.question;
+    document.getElementById("btn-yes").textContent = CONFIG.yesButtonText;
+    document.getElementById("s3-title").textContent = `Just for you, ${CONFIG.herName}`;
+    document.getElementById("s3-note").innerHTML = `${CONFIG.finalNote}<br><br><strong>– ${CONFIG.yourName}</strong>`;
+
+    // Floating Background Hearts
+    const bgHearts = document.getElementById("bg-hearts");
+    const heartEmojis = ["💖", "💕", "🌸", "✨", "💗"];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("div");
+      el.className = "bg-heart";
+      el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (16 + Math.random() * 18) + "px";
+      el.style.animationDuration = (7 + Math.random() * 8) + "s";
+      el.style.animationDelay = (-Math.random() * 10) + "s";
+      bgHearts.appendChild(el);
+    }
+
+    // Runaway "No" Button Logic
+    const btnNo = document.getElementById("btn-no");
+    const btnYes = document.getElementById("btn-yes");
+    const s1Emoji = document.getElementById("s1-emoji");
+    let noCount = 0;
+
+    function dodgeButton(e) {
+      if (e) e.preventDefault();
+      noCount++;
+
+      btnNo.textContent = CONFIG.noTaunts[noCount % CONFIG.noTaunts.length];
+      s1Emoji.textContent = noCount > 3 ? "😤" : "🤨";
+
+      const scale = Math.min(1 + noCount * 0.08, 1.45);
+      btnYes.style.transform = `scale(${scale})`;
+
+      btnNo.style.position = "fixed";
+      const padding = 20;
+      const maxX = window.innerWidth - btnNo.offsetWidth - padding;
+      const maxY = window.innerHeight - btnNo.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      btnNo.style.left = randomX + "px";
+      btnNo.style.top = randomY + "px";
+    }
+
+    btnNo.addEventListener("mouseenter", dodgeButton);
+    btnNo.addEventListener("touchstart", dodgeButton, { passive: false });
+    btnNo.addEventListener("click", dodgeButton);
+
+    // Screen Transitions
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    btnYes.addEventListener("click", () => {
+      btnNo.style.display = "none";
+      launchConfetti();
+      showScreen("screen-2");
+    });
+
+    // Build Screen 2 Mystery Boxes
+    const grid = document.getElementById("surprises-grid");
+    const btnToFinale = document.getElementById("btn-to-finale");
+    let openedCount = 0;
+
+    CONFIG.surprises.forEach((item) => {
+      const box = document.createElement("div");
+      box.className = "surprise-box";
+      box.innerHTML = `
+        <div class="box-header">
+          <span>${item.title}</span>
+          <span class="box-badge">${item.badge}</span>
+        </div>
+        <div class="box-content">${item.text}</div>
+      `;
+
+      box.addEventListener("click", () => {
+        if (box.classList.contains("opened")) return;
+        box.classList.add("opened");
+        box.querySelector(".box-badge").textContent = "Opened ✓";
+        openedCount++;
+
+        if (openedCount === CONFIG.surprises.length) {
+          btnToFinale.style.display = "block";
+          launchConfetti();
+        }
+      });
+
+      grid.appendChild(box);
+    });
+
+    btnToFinale.addEventListener("click", () => {
+      showScreen("screen-3");
+      launchConfetti();
+    });
+
+    // Screen 3 Fun Facts Generator
+    let reasonIndex = 0;
+    const btnReason = document.getElementById("btn-reason");
+    const reasonDisplay = document.getElementById("reason-display");
+
+    btnReason.addEventListener("click", (e) => {
+      reasonDisplay.classList.remove("pop");
+      void reasonDisplay.offsetWidth;
+      reasonDisplay.textContent = CONFIG.reasons[reasonIndex % CONFIG.reasons.length];
+      reasonDisplay.classList.add("pop");
+      reasonIndex++;
+
+      const rect = btnReason.getBoundingClientRect();
+      const burstEmojis = ["✨", "💖", "🥰", "🌸", "🍿"];
+
+      for (let i = 0; i < 5; i++) {
+        const span = document.createElement("span");
+        span.className = "floating-tap-emoji";
+        span.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+        const startX = (e.clientX || rect.left + rect.width / 2) + (Math.random() * 80 - 40);
+        const startY = (e.clientY || rect.top) + (Math.random() * 20 - 10);
+        span.style.left = startX + "px";
+        span.style.top = startY + "px";
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 1000);
+      }
+    });
+
+    // ==========================================
+    // 🧱 SCREEN 4: BRICK BLAST MINI-GAME 🧱
+    // ==========================================
+    const canvas = document.getElementById("brick-game");
+    const ctx = canvas.getContext("2d");
+    const hudLevel = document.getElementById("hud-level");
+    const hudBalls = document.getElementById("hud-balls");
+    const hudBest = document.getElementById("hud-best");
+    const btnSpeed = document.getElementById("btn-speed");
+    const btnMute = document.getElementById("btn-mute");
+    const gameOverlay = document.getElementById("game-overlay");
+    const overlayEmoji = document.getElementById("overlay-emoji");
+    const overlayTitle = document.getElementById("overlay-title");
+    const overlayMsg = document.getElementById("overlay-msg");
+    const btnRestart = document.getElementById("btn-restart-game");
+
+    const W = canvas.width;
+    const H = canvas.height;
+    const COLS = 6;
+    const PAD = 6;
+    const CELL_W = (W - PAD * (COLS + 1)) / COLS;
+    const CELL_H = 42;
+    const TOP_OFFSET = 20;
+    const FLOOR_Y = H - 22;
+    const BALL_R = 6;
+    const BALL_SPEED = 7.2;
+
+    let soundOn = true;
+    let audioCtx = null;
+    function playPop(freq = 520, dur = 0.05) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    btnMute.addEventListener("click", () => {
+      soundOn = !soundOn;
+      btnMute.textContent = soundOn ? "🔊 Sound On" : "🔇 Muted";
+    });
+
+    let bestLevel = Number(localStorage.getItem("aaru_brick_best") || 1);
+    hudBest.textContent = `Best: ${bestLevel}`;
+
+    let level = 1;
+    let ballCount = 1;
+    let bonusBalls = 0;
+    let shooterX = W / 2;
+    let nextShooterX = null;
+    let bricks = [];
+    let pickups = [];
+    let balls = [];
+    let particles = [];
+
+    let state = "aim"; // "aim" | "shooting" | "gameover"
+    let aiming = false;
+    let aimAngle = -Math.PI / 2;
+    let launchQueue = 0;
+    let launchCooldown = 0;
+    let launchDir = { dx: 0, dy: -1 };
+    let fastForward = false;
+    let animId = null;
+
+    function getBrickColor(hp) {
+      if (hp <= 3)  return "#ff758f";
+      if (hp <= 8)  return "#ff4d79";
+      if (hp <= 15) return "#c77dff";
+      if (hp <= 25) return "#5e60ce";
+      if (hp <= 40) return "#48bfe3";
+      return "#ffbe0b";
+    }
+
+    function spawnRow() {
+      // Move existing bricks & pickups down 1 row
+      bricks.forEach(b => b.row++);
+      pickups.forEach(p => p.row++);
+
+      // Check game over (row 7 reaches the bottom danger line)
+      if (bricks.some(b => TOP_OFFSET + b.row * (CELL_H + PAD) + CELL_H >= FLOOR_Y - 12)) {
+        triggerGameOver();
+        return;
+      }
+
+      // Remove pickups that fell past the floor
+      pickups = pickups.filter(p => TOP_OFFSET + p.row * (CELL_H + PAD) + CELL_H < FLOOR_Y - 10);
+
+      // Pick 1 column for a +1 ball orb, and 2-4 columns for bricks
+      const cols = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
+      const orbCol = cols[0];
+      pickups.push({ col: orbCol, row: 0, pulse: 0 });
+
+      const brickTotal = 2 + Math.floor(Math.random() * 3); // 2 to 4 bricks
+      for (let i = 1; i <= brickTotal; i++) {
+        const col = cols[i];
+        const isDouble = Math.random() < 0.25 && level > 2;
+        const hp = isDouble ? level * 2 : level;
+        bricks.push({ col, row: 0, hp, hitFlash: 0 });
+      }
+    }
+
+    function initGame() {
+      level = 1;
+      ballCount = 1;
+      bonusBalls = 0;
+      shooterX = W / 2;
+      nextShooterX = null;
+      bricks = [];
+      pickups = [];
+      balls = [];
+      particles = [];
+      state = "aim";
+      aiming = false;
+      fastForward = false;
+      btnSpeed.classList.remove("visible", "active");
+      gameOverlay.classList.add("hidden");
+
+      spawnRow();
+      updateGameHUD();
+      if (!animId) loop();
+    }
+
+    function updateGameHUD() {
+      hudLevel.textContent = `Level: ${level}`;
+      hudBalls.textContent = `Balls: ${ballCount} ⚪`;
+      hudBest.textContent = `Best: ${bestLevel}`;
+    }
+
+    function triggerGameOver() {
+      state = "gameover";
+      btnSpeed.classList.remove("visible", "active");
+      let isBest = false;
+      if (level > bestLevel) {
+        bestLevel = level;
+        localStorage.setItem("aaru_brick_best", String(bestLevel));
+        isBest = true;
+        launchConfetti();
+      }
+      updateGameHUD();
+
+      overlayEmoji.textContent = level >= 15 ? "🏆" : "💥";
+      overlayTitle.textContent = isBest ? `New Best: Level ${level}! 🎉` : `Reached Level ${level}!`;
+      overlayMsg.textContent = level >= 12
+        ? `Okay you're actually cracked at this!! Screenshot & send your level to ${CONFIG.yourName} 👀`
+        : `One more round? Beat Level ${bestLevel} and send ${CONFIG.yourName} a screenshot 😂`;
+      gameOverlay.classList.remove("hidden");
+    }
+
+    function spawnSparks(x, y, color, count = 6) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.2 + Math.random() * 2.8;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 18 + Math.random() * 10,
+          color
+        });
+      }
+    }
+
+    function drawRoundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function stepPhysics() {
+      // Launch queued balls
+      if (launchQueue > 0) {
+        if (launchCooldown <= 0) {
+          balls.push({
+            x: shooterX,
+            y: FLOOR_Y - BALL_R,
+            vx: launchDir.dx * BALL_SPEED,
+            vy: launchDir.dy * BALL_SPEED,
+            landed: false
+          });
+          launchQueue--;
+          launchCooldown = 4;
+          playPop(420, 0.03);
+        } else {
+          launchCooldown--;
+        }
+      }
+
+      const SUBSTEPS = 3;
+      for (const b of balls) {
+        if (b.landed) continue;
+
+        for (let s = 0; s < SUBSTEPS; s++) {
+          b.x += b.vx / SUBSTEPS;
+          b.y += b.vy / SUBSTEPS;
+
+          // Wall bounces
+          if (b.x - BALL_R < 0) {
+            b.x = BALL_R;
+            b.vx = Math.abs(b.vx);
+            playPop(340, 0.025);
+          } else if (b.x + BALL_R > W) {
+            b.x = W - BALL_R;
+            b.vx = -Math.abs(b.vx);
+            playPop(340, 0.025);
+          }
+          if (b.y - BALL_R < 0) {
+            b.y = BALL_R;
+            b.vy = Math.abs(b.vy);
+            playPop(340, 0.025);
+          }
+
+          // Floor landing
+          if (b.y + BALL_R >= FLOOR_Y) {
+            b.y = FLOOR_Y - BALL_R;
+            b.landed = true;
+            if (nextShooterX === null) {
+              nextShooterX = Math.max(20, Math.min(W - 20, b.x));
+            }
+            break;
+          }
+
+          // Pickup +1 orb collisions
+          for (let i = pickups.length - 1; i >= 0; i--) {
+            const p = pickups[i];
+            const px = PAD + p.col * (CELL_W + PAD) + CELL_W / 2;
+            const py = TOP_OFFSET + p.row * (CELL_H + PAD) + CELL_H / 2;
+            const dx = b.x - px;
+            const dy = b.y - py;
+            if (dx * dx + dy * dy < (BALL_R + 11) * (BALL_R + 11)) {
+              bonusBalls++;
+              spawnSparks(px, py, "#72efdd", 8);
+              playPop(740, 0.07);
+              pickups.splice(i, 1);
+            }
+          }
+
+          // Brick collisions
+          for (let i = bricks.length - 1; i >= 0; i--) {
+            const br = bricks[i];
+            const rx = PAD + br.col * (CELL_W + PAD);
+            const ry = TOP_OFFSET + br.row * (CELL_H + PAD);
+
+            const closestX = Math.max(rx, Math.min(b.x, rx + CELL_W));
+            const closestY = Math.max(ry, Math.min(b.y, ry + CELL_H));
+            const dx = b.x - closestX;
+            const dy = b.y - closestY;
+            const distSq = dx * dx + dy * dy;
+
+            if (distSq < BALL_R * BALL_R) {
+              const dist = Math.sqrt(distSq) || 0.001;
+              // Push out
+              const overlap = BALL_R - dist + 0.4;
+              if (Math.abs(dx) > Math.abs(dy)) {
+                b.vx = dx >= 0 ? Math.abs(b.vx) : -Math.abs(b.vx);
+                b.x += (dx >= 0 ? 1 : -1) * overlap;
+              } else {
+                b.vy = dy >= 0 ? Math.abs(b.vy) : -Math.abs(b.vy);
+                b.y += (dy >= 0 ? 1 : -1) * overlap;
+              }
+
+              // Prevent infinite horizontal bouncing
+              if (Math.abs(b.vy) < 1.1) {
+                b.vy = b.vy >= 0 ? 1.3 : -1.3;
+                const mag = Math.hypot(b.vx, b.vy);
+                b.vx = (b.vx / mag) * BALL_SPEED;
+                b.vy = (b.vy / mag) * BALL_SPEED;
+              }
+
+              br.hp--;
+              br.hitFlash = 4;
+              playPop(500 + Math.min(br.hp * 12, 320), 0.04);
+
+              if (br.hp <= 0) {
+                spawnSparks(rx + CELL_W / 2, ry + CELL_H / 2, getBrickColor(1), 10);
+                bricks.splice(i, 1);
+              } else {
+                spawnSparks(closestX, closestY, "#ffffff", 3);
+              }
+              break;
+            }
+          }
+        }
+      }
+
+      // Check if turn finished
+      if (launchQueue === 0 && balls.length > 0 && balls.every(b => b.landed)) {
+        balls = [];
+        shooterX = nextShooterX ?? shooterX;
+        nextShooterX = null;
+        ballCount += bonusBalls;
+        bonusBalls = 0;
+        level++;
+        fastForward = false;
+        btnSpeed.classList.remove("visible", "active");
+        state = "aim";
+        spawnRow();
+        updateGameHUD();
+      }
+    }
+
+    function drawGame() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Floor line
+      ctx.strokeStyle = "rgba(255, 179, 198, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, FLOOR_Y);
+      ctx.lineTo(W, FLOOR_Y);
+      ctx.stroke();
+
+      // Draw bricks
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "bold 16px Fredoka, sans-serif";
+      for (const br of bricks) {
+        const x = PAD + br.col * (CELL_W + PAD);
+        const y = TOP_OFFSET + br.row * (CELL_H + PAD);
+        ctx.fillStyle = br.hitFlash > 0 ? "#ffffff" : getBrickColor(br.hp);
+        if (br.hitFlash > 0) br.hitFlash--;
+        drawRoundRect(x, y, CELL_W, CELL_H, 10);
+        ctx.fill();
+
+        ctx.fillStyle = br.hitFlash > 0 ? "#ff4d79" : "#ffffff";
+        ctx.fillText(br.hp, x + CELL_W / 2, y + CELL_H / 2 + 1);
+      }
+
+      // Draw +1 pickups
+      for (const p of pickups) {
+        p.pulse += 0.08;
+        const px = PAD + p.col * (CELL_W + PAD) + CELL_W / 2;
+        const py = TOP_OFFSET + p.row * (CELL_H + PAD) + CELL_H / 2;
+        const r = 11 + Math.sin(p.pulse) * 1.8;
+
+        ctx.strokeStyle = "#72efdd";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = "#72efdd";
+        ctx.font = "bold 11px Fredoka, sans-serif";
+        ctx.fillText("+1", px, py + 1);
+      }
+
+      // Draw aim line with 1 wall-bounce preview
+      if (state === "aim" && aiming) {
+        const dx = Math.cos(aimAngle);
+        const dy = Math.sin(aimAngle);
+        let cx = shooterX;
+        let cy = FLOOR_Y - BALL_R;
+        let vx = dx;
+        let vy = dy;
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+        for (let step = 1; step <= 26; step++) {
+          cx += vx * 12;
+          cy += vy * 12;
+          if (cx < BALL_R) {
+            cx = BALL_R + (BALL_R - cx);
+            vx = -vx;
+          } else if (cx > W - BALL_R) {
+            cx = W - BALL_R - (cx - (W - BALL_R));
+            vx = -vx;
+          }
+          if (cy < 10) break;
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.max(1.5, 3.8 - step * 0.08), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Draw shooter ball
+      if (state === "aim" || launchQueue > 0) {
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(shooterX, FLOOR_Y - BALL_R, BALL_R + 1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffb3c6";
+        ctx.font = "bold 11px Fredoka, sans-serif";
+        ctx.fillText(`x${launchQueue > 0 ? launchQueue : ballCount}`, shooterX, FLOOR_Y + 12);
+      }
+
+      // Draw active balls
+      ctx.fillStyle = "#ffffff";
+      for (const b of balls) {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, BALL_R, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw sparks
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.life--;
+        ctx.globalAlpha = Math.max(0, pt.life / 25);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        if (pt.life <= 0) particles.splice(i, 1);
+      }
+    }
+
+    function loop() {
+      if (!document.getElementById("screen-4").classList.contains("active")) {
+        animId = null;
+        return;
+      }
+
+      if (state === "shooting") {
+        const ticks = fastForward ? 2 : 1;
+        for (let t = 0; t < ticks; t++) {
+          if (state === "shooting") stepPhysics();
+        }
+      }
+      drawGame();
+      animId = requestAnimationFrame(loop);
+    }
+
+    function getCanvasCoords(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left) * (W / rect.width),
+        y: (clientY - rect.top) * (H / rect.height)
+      };
+    }
+
+    function updateAim(clientX, clientY) {
+      if (state !== "aim") return;
+      const pos = getCanvasCoords(clientX, clientY);
+      const dx = pos.x - shooterX;
+      const dy = pos.y - (FLOOR_Y - BALL_R);
+
+      // Must aim upward above the floor line
+      if (dy > -16) {
+        aiming = false;
+        return;
+      }
+      aiming = true;
+      let ang = Math.atan2(dy, dx);
+      // Clamp angle between -168 deg and -12 deg
+      const minAng = -Math.PI + 0.21;
+      const maxAng = -0.21;
+      aimAngle = Math.max(minAng, Math.min(maxAng, ang));
+    }
+
+    function fireBalls() {
+      if (state !== "aim" || !aiming) return;
+      aiming = false;
+      state = "shooting";
+      launchDir = { dx: Math.cos(aimAngle), dy: Math.sin(aimAngle) };
+      launchQueue = ballCount;
+      launchCooldown = 0;
+      btnSpeed.classList.add("visible");
+    }
+
+    // Mouse controls
+    canvas.addEventListener("mousedown", (e) => updateAim(e.clientX, e.clientY));
+    window.addEventListener("mousemove", (e) => {
+      if (e.buttons === 1 && state === "aim") updateAim(e.clientX, e.clientY);
+    });
+    window.addEventListener("mouseup", () => {
+      if (state === "aim" && aiming) fireBalls();
+    });
+
+    // Touch controls
+    canvas.addEventListener("touchstart", (e) => {
+      if (state === "aim" && e.touches[0]) {
+        e.preventDefault();
+        updateAim(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener("touchmove", (e) => {
+      if (state === "aim" && e.touches[0]) {
+        e.preventDefault();
+        updateAim(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener("touchend", () => {
+      if (state === "aim" && aiming) fireBalls();
+    });
+
+    btnSpeed.addEventListener("click", () => {
+      fastForward = !fastForward;
+      btnSpeed.classList.toggle("active", fastForward);
+    });
+
+    btnRestart.addEventListener("click", initGame);
+
+    document.getElementById("btn-to-game").addEventListener("click", () => {
+      showScreen("screen-4");
+      if (bricks.length === 0 || state === "gameover") initGame();
+      else if (!animId) loop();
+    });
+
+    document.getElementById("btn-back-s3").addEventListener("click", () => {
+      showScreen("screen-3");
+    });
+
+    // Lightweight Pure-JS Confetti
+    function launchConfetti() {
+      const cCanvas = document.getElementById("confetti-canvas");
+      const cCtx = cCanvas.getContext("2d");
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+
+      const colors = ["#ff4d79", "#ff8fa3", "#ffd166", "#ff758f", "#cdb4db"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * cCanvas.width,
+        y: Math.random() * cCanvas.height - cCanvas.height,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3 + Math.random() * 4,
+        vx: Math.random() * 3 - 1.5,
+        rot: Math.random() * 360,
+        vRot: Math.random() * 8 - 4
+      }));
+
+      let frame = 0;
+      function draw() {
+        cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vRot;
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate((p.rot * Math.PI) / 180);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        });
+        frame++;
+        if (frame < 160) requestAnimationFrame(draw);
+        else cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
